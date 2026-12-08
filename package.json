@@ -1,0 +1,39 @@
+{
+  "name": "deploy-day88",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "node .check/check-day88.ts",
+    "dev": "node --env-file=.env --watch src/server.ts",
+    "start": "node src/server.ts",
+    "start:render": "node src/migrate-cli.ts && exec node src/server.ts",
+    "migrate": "node src/migrate-cli.ts",
+    "migrate:dev": "node --env-file=.env src/migrate-cli.ts",
+    "smoke": "node scripts/smoke-cli.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
